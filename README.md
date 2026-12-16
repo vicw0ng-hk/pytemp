@@ -38,3 +38,7 @@ Both Stop hooks run `mise run check`. On the first failure the hook asks the age
 
 - [FastAPI's full-stack template](https://github.com/fastapi/full-stack-fastapi-template) uses uv, centralized tool config, and repo-local pre-commit hooks.
 - [Requests](https://github.com/psf/requests) uses a `src/` package layout and runs its local test command in GitHub Actions.
+
+## License
+
+This template is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`).
