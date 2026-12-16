@@ -249,11 +249,11 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "hypothesis", specifier = ">=6.177.0" },
+    { name = "hypothesis" },
     { name = "pre-commit" },
     { name = "pyrefly" },
     { name = "pytest" },
-    { name = "pytest-cov", specifier = ">=7.1.0" },
+    { name = "pytest-cov" },
     { name = "ruff" },
 ]
 

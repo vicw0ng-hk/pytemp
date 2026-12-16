@@ -13,9 +13,11 @@ mise run setup   # uv installs Python and dependencies; pre-commit installs the 
 mise run check
 ```
 
-uv installs the exact Python version pinned in `.python-version` (currently 3.15.3). Add dependencies with `mise exec -- uv add PACKAGE` or `mise exec -- uv add --dev PACKAGE`, and commit the updated `uv.lock`. To make the template yours, change the project name and description in `pyproject.toml`, rename `src/pytemp/` and update its test imports, then run `mise exec -- uv lock`.
+`.python-version` selects the Python 3.15 series; `requires-python` declares the minimum supported version. A fresh environment can pick up a newer patch supported by uv without editing the Python pin. To update an existing uv-managed installation, run `mise exec -- uv python upgrade 3.15` and then `mise run check`. If uv doesn't know about a new patch yet, update the uv version in `mise.toml` first. Pin a full patch if you need identical interpreters across environments.
 
-To refresh dependencies, run `mise exec -- uv lock --upgrade` and then `mise run check`. Prereleases are excluded by default for this template. When updating Python, edit `.python-version` too; update `requires-python` in `pyproject.toml` if the minimum supported minor version changes.
+Dev dependencies are unversioned in `pyproject.toml`; `uv.lock` records the exact versions used by checks. For an unbounded PyPI dev dependency, use `mise exec -- uv add --dev --raw PACKAGE`. Keep bounds when they express real compatibility requirements, such as the separately resolved `uv_build` backend.
+
+Run `mise exec -- uv lock --upgrade` and `mise run check` to update packages manually. The template excludes prereleases and configures Dependabot to propose weekly lockfile and GitHub Actions updates for review. To rename the starter, update the project metadata, rename `src/pytemp/`, update the test imports, and run `mise exec -- uv lock`.
 
 ## Commands
 
@@ -32,7 +34,7 @@ To refresh dependencies, run `mise exec -- uv lock --upgrade` and then `mise run
 
 Run focused tests while editing and use `mise run check` before handing off. The check tasks share a `uv sync --locked` step and then run from that environment without resyncing or rewriting `uv.lock`. Use `format` and `fix` when you intend to edit files.
 
-Every commit runs the whole gate, including doc-only commits. GitHub Actions runs it independently on pull requests and pushes to `main` or `master`. For downstream projects, make the CI check required if it should gate merging. When a suite grows, keep quick unit checks local and add slower integration or compatibility checks in CI.
+Every commit runs the whole gate, including doc-only commits. GitHub Actions runs the same command on Linux and macOS, listing each pytest test by name (including Hypothesis tests) and reporting branch coverage from that run. Coverage has no pass threshold. If CI should gate merges, make both matrix checks required in your repository rules.
 
 For bug fixes, aim for a regression test that fails before the fix. The starter also has a Hypothesis example: a greeting must preserve its input even for empty or arbitrary Unicode names. Use coverage to find untested behavior, not as a substitute for good assertions.
 
@@ -46,8 +48,11 @@ Both agents use [the same project instructions](AGENTS.md). For substantial chan
 
 ## References
 
-- [FastAPI's full-stack template](https://github.com/fastapi/full-stack-fastapi-template) uses uv, centralized tool config, and repo-local pre-commit hooks.
+- [FastAPI's full-stack template](https://github.com/fastapi/full-stack-fastapi-template) uses uv and repo-local pre-commit hooks. Its [backend workflow](https://github.com/fastapi/full-stack-fastapi-template/blob/master/.github/workflows/test-backend.yml) reports coverage from the CI test run.
 - [Requests](https://github.com/psf/requests) uses a `src/` package layout and runs its local test command in GitHub Actions.
+- [PyPA's sample project](https://github.com/pypa/sampleproject/blob/main/.github/workflows/test.yml) tests on an OS matrix. This template covers the two platforms supported by its Stop hook commands.
+- [uv's Python and lockfile guides](https://docs.astral.sh/uv/concepts/python-versions/) distinguish version requests from installed runtimes; [locked dependencies](https://docs.astral.sh/uv/concepts/projects/sync/#upgrading-locked-package-versions) stay unchanged until explicitly upgraded.
+- [GitHub's Dependabot configuration reference](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#versioning-strategy) describes lockfile-only updates.
 
 ## License
 
