@@ -3,7 +3,7 @@ name = "pytemp"
 version = "0.1.0"
 description = "A starter template for Python projects"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
 dependencies = []
@@ -23,6 +23,7 @@ dev = [
 ]
 
 [tool.uv]
+prerelease = "disallow"
 python-preference = "only-managed"
 
 [tool.ruff.lint]

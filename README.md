@@ -13,7 +13,9 @@ mise run setup   # uv installs Python and dependencies; pre-commit installs the 
 mise run check
 ```
 
-uv selects a managed Python 3.13 interpreter using `.python-version`. Add dependencies with `mise exec -- uv add PACKAGE` or `mise exec -- uv add --dev PACKAGE`, and commit the updated `uv.lock`. To make the template yours, change the project name and description in `pyproject.toml`, rename `src/pytemp/` and update its test imports, then run `mise exec -- uv lock`.
+uv installs the exact Python version pinned in `.python-version` (currently 3.15.3). Add dependencies with `mise exec -- uv add PACKAGE` or `mise exec -- uv add --dev PACKAGE`, and commit the updated `uv.lock`. To make the template yours, change the project name and description in `pyproject.toml`, rename `src/pytemp/` and update its test imports, then run `mise exec -- uv lock`.
+
+To refresh dependencies, run `mise exec -- uv lock --upgrade` and then `mise run check`. Prereleases are excluded by default for this template. When updating Python, edit `.python-version` too; update `requires-python` in `pyproject.toml` if the minimum supported minor version changes.
 
 ## Commands
 
