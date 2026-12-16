@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: project-check
+        name: Project checks (Ruff, Pyrefly, pytest)
+        entry: mise run check
+        language: system
+        pass_filenames: false
+        always_run: true
