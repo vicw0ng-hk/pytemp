@@ -15,6 +15,11 @@ description = "Format Python files with Ruff"
 depends = ["sync"]
 run = "uv run --no-sync ruff format ."
 
+[tasks.fix]
+description = "Apply safe Ruff lint fixes"
+depends = ["sync"]
+run = "uv run --no-sync ruff check --fix --no-unsafe-fixes ."
+
 [tasks."format:check"]
 description = "Check Ruff formatting without changing files"
 depends = ["sync"]
@@ -23,7 +28,7 @@ run = "uv run --no-sync ruff format --check ."
 [tasks.lint]
 description = "Lint Python files with Ruff"
 depends = ["sync"]
-run = "uv run --no-sync ruff check ."
+run = "uv run --no-sync ruff check --no-fix ."
 
 [tasks.typecheck]
 description = "Type-check Python files with Pyrefly"
@@ -34,6 +39,11 @@ run = "uv run --no-sync pyrefly check"
 description = "Run unit tests with pytest"
 depends = ["sync"]
 run = "uv run --no-sync python -m pytest"
+
+[tasks.coverage]
+description = "Report line and branch coverage for the package and project scripts"
+depends = ["sync"]
+run = "uv run --no-sync python -m pytest --cov=src --cov=scripts --cov-branch --cov-report=term-missing"
 
 [tasks.check]
 description = "Run the full gate: format check, lint, type check, and unit tests"
