@@ -1,0 +1,45 @@
+[tools]
+uv = "0.13.16"
+
+[tasks.sync]
+description = "Install the project and development dependencies from uv.lock"
+run = "uv sync --locked"
+
+[tasks.setup]
+description = "Set up the Python environment and install the Git hook"
+depends = ["sync"]
+run = "uv run --no-sync pre-commit install"
+
+[tasks.format]
+description = "Format Python files with Ruff"
+depends = ["sync"]
+run = "uv run --no-sync ruff format ."
+
+[tasks."format:check"]
+description = "Check Ruff formatting without changing files"
+depends = ["sync"]
+run = "uv run --no-sync ruff format --check ."
+
+[tasks.lint]
+description = "Lint Python files with Ruff"
+depends = ["sync"]
+run = "uv run --no-sync ruff check ."
+
+[tasks.typecheck]
+description = "Type-check Python files with Pyrefly"
+depends = ["sync"]
+run = "uv run --no-sync pyrefly check"
+
+[tasks.test]
+description = "Run unit tests with pytest"
+depends = ["sync"]
+run = "uv run --no-sync python -m pytest"
+
+[tasks.check]
+description = "Run the full gate: format check, lint, type check, and unit tests"
+run = "mise run --continue-on-error format:check ::: lint ::: typecheck ::: test"
+
+[tasks."agent:stop"]
+hide = true
+raw = true
+run = "uv run --no-project --managed-python python scripts/check_on_stop.py"

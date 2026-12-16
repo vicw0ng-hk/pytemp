@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mise -C \"${CLAUDE_PROJECT_DIR}\" run --quiet agent:stop",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

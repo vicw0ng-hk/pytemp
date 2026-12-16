@@ -211,6 +211,11 @@ tempCodeRunnerFile.py
 # Ruff stuff:
 .ruff_cache/
 
+# Local project tooling
+/.context/
+/.claude/settings.local.json
+/mise.local.toml
+
 # PyPI configuration file
 .pypirc
 

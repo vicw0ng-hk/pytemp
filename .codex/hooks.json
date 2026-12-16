@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mise -C \"$(git rev-parse --show-toplevel)\" run --quiet agent:stop",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
