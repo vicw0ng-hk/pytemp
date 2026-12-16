@@ -3,8 +3,8 @@ name = "pytemp"
 version = "0.1.0"
 description = "A starter template for Python projects"
 readme = "README.md"
-requires-python = ">=3.13"
-license = "MIT"
+requires-python = ">=3.15"
+license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
 dependencies = []
 
@@ -13,9 +13,17 @@ requires = ["uv_build>=0.13.16,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = ["pre-commit", "pyrefly", "pytest", "ruff"]
+dev = [
+    "hypothesis>=6.177.0",
+    "pre-commit",
+    "pyrefly",
+    "pytest",
+    "pytest-cov>=7.1.0",
+    "ruff",
+]
 
 [tool.uv]
+prerelease = "disallow"
 python-preference = "only-managed"
 
 [tool.ruff.lint]

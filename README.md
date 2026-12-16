@@ -13,20 +13,28 @@ mise run setup   # uv installs Python and dependencies; pre-commit installs the 
 mise run check
 ```
 
-uv selects a managed Python 3.13 interpreter using `.python-version`. Add dependencies with `mise exec -- uv add PACKAGE` or `mise exec -- uv add --dev PACKAGE`, and commit the updated `uv.lock`. To make the template yours, change the project name and description in `pyproject.toml`, rename `src/pytemp/` and update its test imports, then run `mise exec -- uv lock`.
+uv installs the exact Python version pinned in `.python-version` (currently 3.15.3). Add dependencies with `mise exec -- uv add PACKAGE` or `mise exec -- uv add --dev PACKAGE`, and commit the updated `uv.lock`. To make the template yours, change the project name and description in `pyproject.toml`, rename `src/pytemp/` and update its test imports, then run `mise exec -- uv lock`.
+
+To refresh dependencies, run `mise exec -- uv lock --upgrade` and then `mise run check`. Prereleases are excluded by default for this template. When updating Python, edit `.python-version` too; update `requires-python` in `pyproject.toml` if the minimum supported minor version changes.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `mise run check` | Run all checks below without editing source files |
+| `mise run check` | Check formatting, lint, types, and unit tests without editing source files |
 | `mise run format` | Apply Ruff formatting |
+| `mise run fix` | Apply safe Ruff lint fixes |
 | `mise run format:check` | Check Ruff formatting |
 | `mise run lint` | Run Ruff lint rules |
 | `mise run typecheck` | Run Pyrefly |
 | `mise run test` | Run pytest; use `mise run test -- -k NAME` to select tests |
+| `mise run coverage` | Report line and branch coverage without enforcing a percentage |
 
-Every commit runs the whole gate, including doc-only commits. GitHub Actions runs the same gate on pull requests and pushes to `main` or `master`.
+Run focused tests while editing and use `mise run check` before handing off. The check tasks share a `uv sync --locked` step and then run from that environment without resyncing or rewriting `uv.lock`. Use `format` and `fix` when you intend to edit files.
+
+Every commit runs the whole gate, including doc-only commits. GitHub Actions runs it independently on pull requests and pushes to `main` or `master`. For downstream projects, make the CI check required if it should gate merging. When a suite grows, keep quick unit checks local and add slower integration or compatibility checks in CI.
+
+For bug fixes, aim for a regression test that fails before the fix. The starter also has a Hypothesis example: a greeting must preserve its input even for empty or arbitrary Unicode names. Use coverage to find untested behavior, not as a substitute for good assertions.
 
 ## Coding agents
 
@@ -34,7 +42,13 @@ Start Codex or Claude Code from the repo root after setup. Codex loads `.codex/h
 
 Both Stop hooks run `mise run check`. On the first failure the hook asks the agent to fix it. It runs the checks again after that retry and warns instead of blocking forever if they still fail. The Git hook and CI remain independent checks. The supplied Codex command uses a POSIX shell (macOS/Linux).
 
+Both agents use [the same project instructions](AGENTS.md). For substantial changes, consider an independent review: give a second reviewer the original requirements and the diff, and have a human review any changes to the checks themselves. If agents work in parallel, use separate Git worktrees and virtual environments.
+
 ## References
 
 - [FastAPI's full-stack template](https://github.com/fastapi/full-stack-fastapi-template) uses uv, centralized tool config, and repo-local pre-commit hooks.
 - [Requests](https://github.com/psf/requests) uses a `src/` package layout and runs its local test command in GitHub Actions.
+
+## License
+
+This template is licensed under the [GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`).
