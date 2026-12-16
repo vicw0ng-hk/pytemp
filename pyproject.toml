@@ -13,14 +13,7 @@ requires = ["uv_build>=0.13.16,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = [
-    "hypothesis>=6.177.0",
-    "pre-commit",
-    "pyrefly",
-    "pytest",
-    "pytest-cov>=7.1.0",
-    "ruff",
-]
+dev = ["hypothesis", "pre-commit", "pyrefly", "pytest", "pytest-cov", "ruff"]
 
 [tool.uv]
 prerelease = "disallow"
@@ -36,3 +29,10 @@ search-path = ["src", "."]
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib --strict-config --strict-markers"
 testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["src", "scripts"]
+
+[tool.coverage.report]
+show_missing = true

@@ -43,11 +43,12 @@ run = "uv run --no-sync python -m pytest"
 [tasks.coverage]
 description = "Report line and branch coverage for the package and project scripts"
 depends = ["sync"]
-run = "uv run --no-sync python -m pytest --cov=src --cov=scripts --cov-branch --cov-report=term-missing"
+run = "uv run --no-sync python -m pytest --cov --cov-report=term"
 
 [tasks.check]
 description = "Run the full gate: format check, lint, type check, and unit tests"
-run = "mise run --continue-on-error format:check ::: lint ::: typecheck ::: test"
+depends = ["sync"]
+run = "mise run --skip-deps --continue-on-error format:check ::: lint ::: typecheck ::: test"
 
 [tasks."agent:stop"]
 hide = true
